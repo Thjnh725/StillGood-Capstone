@@ -1,0 +1,12 @@
+{
+  "name": "@stillgood/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api": "./api.ts",
+    "./business-analytics": "./business-analytics.tsx",
+    "./pagination": "./pagination.tsx",
+    "./paginated-list": "./paginated-list.tsx"
+  }
+}

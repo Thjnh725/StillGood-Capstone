@@ -1,0 +1,42 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Expo & Metro
+.expo/
+dist/
+web-build/
+.expo-test-export/
+*.tsbuildinfo
+
+# Native builds (if generated or prebuilt)
+android/
+ios/
+*.apk
+*.aab
+
+# Environment & credentials (Do NOT commit)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Test & debug artifacts
+coverage/
+*.log
+*.dump.xml
+*_dump.xml
+assets/screen_*.png
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

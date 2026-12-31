@@ -1,0 +1,74 @@
+/* Keep seller management cards independent of the storefront's fixed grid. */
+.product-grid.seller-products-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+.seller-products-grid .product-card {
+  min-width: 0;
+}
+
+.seller-products-grid .product-card-image {
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}
+
+.seller-products-grid .product-card-image img {
+  object-fit: contain;
+}
+
+.seller-products-grid .product-card-body {
+  min-width: 0;
+  gap: 10px;
+}
+
+.seller-products-grid .product-card-prices {
+  display: grid;
+  grid-template-columns: auto max-content;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.seller-products-grid .product-card-prices>span,
+.seller-products-grid .product-card-prices>b {
+  white-space: nowrap;
+}
+
+.seller-products-grid .product-card-prices>span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.seller-products-grid .product-card-prices>b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.seller-products-grid .product-card-stock {
+  flex-wrap: wrap;
+}
+
+.seller-products-grid .product-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.seller-products-grid .product-card-actions button {
+  min-width: 0;
+  padding: 8px 4px;
+  gap: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.seller-products-grid .product-card-actions button svg {
+  flex-shrink: 0;
+}

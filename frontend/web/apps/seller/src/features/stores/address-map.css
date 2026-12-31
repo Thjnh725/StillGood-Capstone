@@ -1,0 +1,247 @@
+.address-map-picker {
+  margin: 16px 0 24px;
+}
+.address-map-picker > .small {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.address-map-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.address-map-search input {
+  flex: 1;
+}
+.address-map-results {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.address-map-results li + li {
+  border-top: 1px solid var(--line, #e2e8f0);
+}
+.address-map-results button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 13px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink, #1e293b);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.address-map-results button:hover {
+  background: var(--color-surface-2, #f8fafc);
+}
+.address-map {
+  height: 280px;
+  width: 100%;
+  margin: 12px 0;
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 12px;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  z-index: 0;
+  background: #eef2f6;
+  position: relative;
+}
+.address-map-pin span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: var(--green, #16a34a);
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.address-map .leaflet-control-attribution {
+  font-size: 11px;
+}
+.address-map .leaflet-control-attribution a {
+  color: #00684a;
+}
+.address-map a.leaflet-control-zoom-in,
+.address-map a.leaflet-control-zoom-out {
+  color: #183a2e;
+}
+/* ==========================================================================
+   Map Search Layout (Fixed Stretched Button & Responsive Search Row)
+   ========================================================================== */
+.address-map-search-group {
+  margin-bottom: 12px;
+}
+.address-map-search-bar,
+.address-map-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+.address-map-search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.address-map-search-input,
+.address-map-search input {
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: 8px;
+  background: #fcfdf9;
+  font-size: 14px;
+  color: var(--ink, #1e293b);
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+.address-map-search-input:focus,
+.address-map-search input:focus {
+  outline: none;
+  border-color: var(--brand, #16a34a);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  background: #ffffff;
+}
+.address-map-search-clear-btn {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.address-map-search-clear-btn:hover {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+.address-map-search-btn,
+.address-map-search button.secondary {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  align-self: center !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .address-map-search-bar,
+  .address-map-search {
+    flex-direction: row;
+    gap: 6px;
+  }
+  .address-map-search-btn,
+  .address-map-search button.secondary {
+    padding: 0 12px !important;
+    font-size: 13px !important;
+  }
+}
+/* ==========================================================================
+   Search Status & Results List
+   ========================================================================== */
+.map-search-status-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #047857;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 6px 0 10px;
+}
+.address-map-result-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.address-map-result-badge.is-exact {
+  background: #dcfce7;
+  color: #15803d;
+}
+/* ==========================================================================
+   Map View & Controls
+   ========================================================================== */
+.address-map .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+.address-map.field-invalid {
+  border: 2px solid #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+.address-map-tile-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.address-map-retry-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  color: #334155 !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.address-map-retry-btn:hover {
+  background: #f1f5f9 !important;
+}

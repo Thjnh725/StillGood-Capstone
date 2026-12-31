@@ -1,0 +1,92 @@
+/* Personal avatar card: the picture on the left, the button and its hint on the right. */
+.avatar-editor {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.avatar-editor-circle {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-primary-soft, #e6f7ed);
+  color: var(--color-primary, #087f45);
+  font-size: 34px;
+  font-weight: 700;
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 5px var(--line, #e0e7e3);
+}
+.avatar-editor-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-editor-busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 70%);
+  color: var(--color-primary, #087f45);
+}
+.avatar-editor-spin {
+  animation: avatar-editor-spin 900ms linear infinite;
+}
+@keyframes avatar-editor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.avatar-editor-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.avatar-editor-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--color-primary, #087f45);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-primary, #087f45);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms;
+}
+.avatar-editor-button:hover {
+  background: var(--color-primary-soft, #e6f7ed);
+}
+.avatar-editor-button:focus-within {
+  outline: 2px solid var(--color-focus, #17a65b);
+  outline-offset: 2px;
+}
+.avatar-editor-button.is-busy {
+  cursor: wait;
+  opacity: 0.7;
+}
+.avatar-editor-hint {
+  margin: 0;
+  color: var(--color-text-muted, #4b5563);
+  font-size: 13px;
+}
+.avatar-editor-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-editor-spin {
+    animation: none;
+  }
+}

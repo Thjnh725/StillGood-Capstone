@@ -1,0 +1,21 @@
+# Only the API and shared configuration loader enter the build context.
+**
+!backend/
+!backend/api-v2/
+!backend/api-v2/**
+!backend/shared/
+!backend/shared/**
+**/bin/
+**/obj/
+**/.git/
+**/.env
+**/.env.*
+**/appsettings*.json
+!backend/api-v2/appsettings.example.json
+**/Properties/launchSettings.json
+**/uploads/
+**/App_Data/
+**/*.pfx
+**/*.pem
+**/*.key
+**/*.log

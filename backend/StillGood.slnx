@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/api-v2-momo-tests/">
+    <Project Path="api-v2-momo-tests/StillGood.Api.V2.MomoTests.csproj" />
+  </Folder>
+  <Folder Name="/api-v2-promo-tests/">
+    <Project Path="api-v2-promo-tests/StillGood.Api.V2.PromoTests.csproj" />
+  </Folder>
+  <Folder Name="/api-v2-tests/">
+    <Project Path="api-v2-tests/StillGood.Api.V2.Tests.csproj" />
+  </Folder>
+  <Folder Name="/api-v2/">
+    <Project Path="api-v2/StillGood.Api.V2.csproj" />
+  </Folder>
+  <Folder Name="/shipping-simulator/">
+    <Project Path="shipping-simulator/StillGood.Shipping.Api.csproj" />
+  </Folder>
+</Solution>

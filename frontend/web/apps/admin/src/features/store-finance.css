@@ -1,0 +1,662 @@
+/* ==========================================================================
+   StillGood Admin — Store Finance Summary Redesign (Presentation Layer)
+   Follows StillGood Design System: deep green primary, neutral surfaces,
+   light borders, 10-12px radius, tabular numbers, clean hierarchy.
+   ========================================================================== */
+
+.store-finance-panel {
+  width: 100%;
+  margin-top: 24px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--line, #e0e7e3);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.store-finance-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line, #e0e7e3);
+}
+
+.store-finance-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.store-finance-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text, #13231b);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.store-finance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand-tint, #e8f6ee);
+  color: var(--brand, #0a7d4f);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(10, 125, 79, 0.15);
+}
+
+.store-finance-head p {
+  margin-top: 4px;
+  color: var(--text-muted, #51605a);
+  font-size: 13px;
+}
+
+.store-finance-head-meta {
+  color: var(--text-muted, #51605a);
+  font-size: 13px;
+  align-self: center;
+}
+
+.store-finance-head-meta b {
+  color: var(--text, #13231b);
+}
+
+/* Toolbar */
+
+.store-finance-toolbar {
+  display: grid;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  grid-template-columns: minmax(240px, 1fr) auto;
+}
+
+.store-finance-search-box {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+}
+
+.store-finance-search-icon {
+  position: absolute;
+  left: 11px;
+  color: var(--text-muted, #51605a);
+  pointer-events: none;
+}
+
+.store-finance-search-input {
+  width: 100%;
+  padding: 8px 34px 8px 34px;
+  border: 1px solid var(--line, #e0e7e3);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text, #13231b);
+  background: var(--card, #ffffff);
+  transition:
+    border-color 150ms var(--ease, ease),
+    box-shadow 150ms var(--ease, ease);
+}
+
+.store-finance-search-input:focus {
+  outline: none;
+  border-color: var(--brand, #0a7d4f);
+  box-shadow: 0 0 0 3px rgba(10, 125, 79, 0.12);
+}
+
+.store-finance-search-clear {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--text-muted, #51605a);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.store-finance-search-clear:hover {
+  color: var(--text, #13231b);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.store-finance-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.store-finance-select-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.store-finance-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--line, #e0e7e3);
+  border-radius: 8px;
+  padding: 8px 30px 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text, #13231b);
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease, ease),
+    background-color 150ms var(--ease, ease);
+}
+
+.store-finance-select:hover {
+  border-color: var(--line-strong, #c3cfc8);
+}
+
+.store-finance-select:focus {
+  outline: none;
+  border-color: var(--brand, #0a7d4f);
+  box-shadow: 0 0 0 3px rgba(10, 125, 79, 0.12);
+}
+
+.store-finance-select-arrow {
+  position: absolute;
+  right: 10px;
+  color: var(--text-muted, #51605a);
+  pointer-events: none;
+}
+
+/* Store List & Items */
+
+.store-finance-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.store-finance-item {
+  border: 1px solid var(--line, #e0e7e3);
+  border-radius: 10px;
+  background: var(--card, #ffffff);
+  overflow: hidden;
+  transition:
+    border-color 150ms var(--ease, ease),
+    box-shadow 150ms var(--ease, ease);
+}
+
+.store-finance-item.item-expanded {
+  border-color: var(--brand, #0a7d4f);
+  box-shadow: 0 2px 10px rgba(10, 125, 79, 0.08);
+}
+
+/* Summary Row */
+
+.store-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--card, #ffffff);
+  transition: background-color 150ms var(--ease, ease);
+}
+
+.store-summary-row:hover {
+  background: #f7faf8;
+}
+
+.store-summary-row.expanded {
+  background: #f2f7f4;
+  border-bottom: 1px solid var(--line, #e0e7e3);
+}
+
+.store-summary-row:focus-visible {
+  outline: 2px solid var(--brand, #0a7d4f);
+  outline-offset: -2px;
+}
+
+/* Left info block */
+
+.store-info-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.store-avatar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--brand-tint, #e8f6ee);
+  color: var(--brand, #0a7d4f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.store-names-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.store-name-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #13231b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.store-submeta {
+  font-size: 12px;
+  color: var(--text-muted, #51605a);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Right balance preview */
+
+.store-balance-preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Progress bar for Khả dụng / Đang giữ */
+
+.store-balance-ratio-bar {
+  display: flex;
+  height: 4px;
+  width: 76px;
+  background: var(--line, #e0e7e3);
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ratio-fill-available {
+  background: var(--brand, #0a7d4f);
+  height: 100%;
+}
+
+.ratio-fill-holding {
+  background: var(--amber, #b45309);
+  height: 100%;
+}
+
+.store-balance-kpis {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.store-balance-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 90px;
+}
+
+.store-balance-kpi .balance-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted, #51605a);
+  font-weight: 600;
+}
+
+.store-balance-kpi .balance-val {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.store-balance-kpi.available .balance-val {
+  color: var(--brand, #0a7d4f);
+}
+
+.store-balance-kpi.holding .balance-val {
+  color: var(--amber, #b45309);
+}
+
+.store-chevron-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--text-muted, #51605a);
+  transition:
+    transform 180ms ease,
+    color 150ms ease;
+  flex-shrink: 0;
+}
+
+.store-chevron-wrap.open {
+  transform: rotate(180deg);
+  color: var(--brand, #0a7d4f);
+}
+
+/* Expanded Panel */
+
+.store-expanded-panel {
+  background: #fbfdfc;
+  padding: 18px 20px 20px;
+  box-sizing: border-box;
+}
+
+.store-expanded-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.store-expanded-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text, #13231b);
+  margin: 0;
+}
+
+.store-expanded-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted, #51605a);
+}
+
+.store-expanded-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-muted, #51605a);
+  background: rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+
+.store-expanded-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text, #13231b);
+}
+
+/* 6 KPI Surface (Single surface layout) */
+
+.store-kpi-surface {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--card, #ffffff);
+  border: 1px solid var(--line, #e0e7e3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.store-kpi-item {
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid var(--line, #e0e7e3);
+}
+
+.store-kpi-item:last-child {
+  border-right: none;
+}
+
+.store-kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted, #51605a);
+}
+
+.store-kpi-val {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #13231b);
+  white-space: nowrap;
+}
+
+.store-kpi-val.kpi-neutral {
+  color: var(--text, #13231b);
+}
+
+.store-kpi-val.kpi-muted {
+  color: var(--text-muted, #51605a);
+}
+
+.store-kpi-val.kpi-warning {
+  color: var(--red, #b91c1c);
+}
+
+.store-kpi-val.kpi-brand {
+  color: var(--brand, #0a7d4f);
+}
+
+.store-kpi-val.kpi-amber {
+  color: var(--amber, #b45309);
+}
+
+/* Expanded Footer / Primary CTA */
+
+.store-expanded-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.store-expanded-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--brand, #0a7d4f);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease, ease),
+    opacity 150ms var(--ease, ease);
+}
+
+.store-expanded-cta:hover:not(:disabled) {
+  background: var(--brand-dark, #076140);
+}
+
+.store-expanded-cta:disabled {
+  background: #e2e8e4;
+  color: #798d83;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* Pagination */
+
+.store-finance-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, #e0e7e3);
+  font-size: 13px;
+}
+
+.store-finance-pager-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.store-finance-pager-actions button {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--line, #e0e7e3);
+  border-radius: 8px;
+  background: var(--card, #ffffff);
+  color: var(--text, #13231b);
+}
+
+.store-finance-pager-actions button:hover:not(:disabled) {
+  background: #f7faf8;
+  border-color: var(--line-strong, #c3cfc8);
+}
+
+.store-finance-page-num {
+  font-weight: 600;
+  color: var(--text, #13231b);
+  padding: 0 4px;
+}
+
+/* Empty State */
+
+.store-finance-empty {
+  padding: 40px 20px;
+  text-align: center;
+  background: #fafcfb;
+  border: 1px dashed var(--line, #e0e7e3);
+  border-radius: 10px;
+  color: var(--text-muted, #51605a);
+}
+
+.store-finance-empty p {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.store-finance-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #e0e7e3);
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--card, #ffffff);
+  color: var(--text, #13231b);
+  cursor: pointer;
+}
+
+.store-finance-reset-btn:hover {
+  background: #f7faf8;
+  border-color: var(--brand, #0a7d4f);
+  color: var(--brand, #0a7d4f);
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 1024px) {
+  .store-kpi-surface {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .store-kpi-item:nth-child(3) {
+    border-right: none;
+  }
+
+  .store-kpi-item:nth-child(1),
+  .store-kpi-item:nth-child(2),
+  .store-kpi-item:nth-child(3) {
+    border-bottom: 1px solid var(--line, #e0e7e3);
+  }
+
+  .store-kpi-item:nth-child(1),
+  .store-kpi-item:nth-child(2),
+  .store-kpi-item:nth-child(3) {
+    border-bottom: 1px solid var(--line, #e0e7e3);
+  }
+}
+
+@media (max-width: 768px) {
+  .store-summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .store-balance-preview {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line, #e0e7e3);
+  }
+
+  .store-kpi-surface {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .store-kpi-item {
+    border-right: 1px solid var(--line, #e0e7e3);
+    border-bottom: 1px solid var(--line, #e0e7e3);
+  }
+
+  .store-kpi-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .store-kpi-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .store-finance-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .store-finance-controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .store-finance-select-wrapper {
+    flex: 1 1 45%;
+  }
+
+  .store-finance-select {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   StillGood Admin — Store Finance Summary Redesign (Presentation Layer)
+   Follows StillGood Design System: deep green primary, neutral surfaces,
+   light borders, 10-12px radius, tabular numbers, clean hierarchy.
+   ========================================================================== */

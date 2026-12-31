@@ -1,0 +1,21 @@
+.cd.cd-detail {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.cd.cd-detail :is(input, select, textarea, button) {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cd.cd-detail :is(input, select, textarea) { font-weight: 400; }
+.cd.cd-detail :is(h3, .cd-label, .cd-callout b) { font-size: 14px; font-weight: 600; }
+.cd.cd-detail .cd-title { font-family: inherit; font-size: 22px; font-weight: 700; }
+.cd.cd-detail :is(.cd-sub, .cd-meta, .cd-callout, .cd-help) { font-size: 13px; line-height: 1.6; }
+.cd.cd-detail .cd-step { font-size: 12px; line-height: 1.5; padding-inline: 6px; }
+.cd.cd-detail .cd-step.current { font-weight: 600; }
+.cd.cd-detail .cd-step.current::before { width: 14px; height: 14px; box-sizing: border-box; }
+.cd.cd-detail .cd-refund { margin-top: 0; padding-top: 16px; }
+.cd.cd-detail .cd-refund .cd-stepper { margin: 18px 0; padding-bottom: 4px; }
+.cd.cd-detail .cd-refund .cd-help { margin: 12px 0 0; padding: 10px 12px; background: #f0f9f4; border-radius: 8px; font-size: 13px; line-height: 1.6; }

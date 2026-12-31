@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" width="1040" height="256" role="img" aria-label="StillGood">
+  <rect width="520" height="128" fill="#fff"/>
+  <g>
+    <rect width="128" height="128" rx="30" fill="#0a7d4f"/>
+    <path d="M34 94C32 58 56 36 96 32c2 38-20 64-62 62Z" fill="#fff"/>
+    <path d="M34 94 24 104" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M53 70l11 11 20-25" fill="none" stroke="#0a7d4f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="98" cy="30" r="7" fill="#F5A524"/>
+  </g>
+  <text x="152" y="82" font-family="Poppins, Nunito, 'Arial Rounded MT Bold', 'Segoe UI', sans-serif" font-size="60" font-weight="700" letter-spacing="-1"><tspan fill="#054a32">Still</tspan><tspan fill="#0a7d4f">Good</tspan></text>
+  <text x="154" y="108" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3.2" fill="#5b6b63">SÀN THỰC PHẨM CẬN DATE</text>
+</svg>

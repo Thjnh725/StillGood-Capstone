@@ -1,0 +1,12 @@
+.lot-price-history { margin-top: 20px; padding-top: 16px; border-top: 1px solid #dce5df; }
+.lot-price-history summary { cursor: pointer; font-weight: 700; color: #175b3c; padding: 6px 0; }
+.lot-price-history ol { list-style: none; padding: 0; margin: 12px 0 0; max-height: 320px; overflow-y: auto; }
+.lot-price-history li { padding: 14px 0; border-bottom: 1px solid #e4ebe6; }
+.lot-price-history li:last-child { border-bottom: 0; }
+.lph-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 13px; }
+.lph-heading time { font-size: 12px; color: #637268; }
+.lph-price { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.lph-price > span { color: #637268; }
+.lph-price strong { color: #087e45; }
+.lph-price .lph-current { color: #087e45; background: #e6f6ed; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+.lot-price-history .lph-reason { margin: 8px 0 0; font-size: 12px; color: #52635c; overflow-wrap: anywhere; white-space: pre-wrap; }

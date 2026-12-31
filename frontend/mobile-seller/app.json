@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "StillGood Kênh Người Bán",
+    "slug": "stillgood-seller",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/android-icon-foreground.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#087F45"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "splash": {
+        "image": "./assets/android-icon-foreground.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#087F45"
+      }
+    },
+    "android": {
+      "package": "com.stillgood.seller",
+      "splash": {
+        "image": "./assets/android-icon-foreground.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#087F45"
+      },
+      "adaptiveIcon": {
+        "backgroundColor": "#087F45",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Cho phép StillGood quét mã QR nhận hàng của khách.", "recordAudioAndroid": false }],
+      "expo-router",
+      "expo-secure-store",
+      "expo-image",
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "scheme": "stillgood-seller"
+  }
+}
+

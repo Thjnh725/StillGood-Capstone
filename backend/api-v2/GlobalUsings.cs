@@ -1,0 +1,38 @@
+global using StillGood.Api.V2.Controllers;
+global using StillGood.Api.V2.DTOs.Addresses;
+global using StillGood.Api.V2.DTOs.Auth;
+global using StillGood.Api.V2.DTOs.Cart;
+global using StillGood.Api.V2.DTOs.Categories;
+global using StillGood.Api.V2.DTOs.Chat;
+global using StillGood.Api.V2.DTOs.Common;
+global using StillGood.Api.V2.DTOs.Complaints;
+global using StillGood.Api.V2.DTOs.Inventory;
+global using StillGood.Api.V2.DTOs.Lots;
+global using StillGood.Api.V2.DTOs.Orders;
+global using StillGood.Api.V2.DTOs.Payments;
+global using StillGood.Api.V2.DTOs.Products;
+global using StillGood.Api.V2.DTOs.Profile;
+global using StillGood.Api.V2.DTOs.Refunds;
+global using StillGood.Api.V2.DTOs.Reviews;
+global using StillGood.Api.V2.DTOs.Shipping;
+global using StillGood.Api.V2.DTOs.Stores;
+global using StillGood.Api.V2.DTOs.Vouchers;
+global using StillGood.Api.V2.DTOs.Wallet;
+global using StillGood.Api.V2.Data;
+global using StillGood.Api.V2.Exceptions;
+global using StillGood.Api.V2.Extensions;
+global using StillGood.Api.V2.Hubs;
+global using StillGood.Api.V2.Integrations.AzureStorage;
+global using StillGood.Api.V2.Integrations.MoMo;
+global using StillGood.Api.V2.Integrations.Shipping;
+global using StillGood.Api.V2.Models;
+global using StillGood.Api.V2.Domain.Pricing;
+global using StillGood.Api.V2.Security;
+global using StillGood.Api.V2.Services.Implementations;
+global using StillGood.Api.V2.Services.Interfaces;
+global using static StillGood.Api.V2.Exceptions.Guard;
+
+global using StillGood.Api.V2.Options;
+global using Microsoft.Extensions.Options;
+global using StillGood.Api.V2.Middleware;
+

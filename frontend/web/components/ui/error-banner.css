@@ -1,0 +1,147 @@
+/* Center errors in the viewport, including on narrow screens. */
+.error-banner.floating-error,
+.toast.toast-error.floating-error {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 140;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 28px;
+  align-items: start;
+  gap: 4px 12px;
+  width: min(390px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  transform: translate(-50%, -50%);
+  text-align: left;
+  background: #fff;
+  color: #26352e;
+  border: 1px solid #f1d6d3;
+  border-left: 3px solid #dc5a4f;
+  border-radius: 14px;
+  box-shadow:
+    0 8px 28px rgb(38 53 46 / 12%),
+    0 2px 6px rgb(38 53 46 / 4%);
+  animation: floating-error-enter 180ms ease-out;
+}
+.floating-error .banner-icon,
+.floating-error .toast-icon {
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #bf473c;
+  box-shadow: none;
+}
+.floating-error .banner-icon svg,
+.floating-error .toast-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.floating-error .banner-copy,
+.floating-error .toast-body {
+  grid-column: 2;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 1px;
+  overflow-wrap: anywhere;
+}
+.floating-error .banner-title,
+.floating-error .toast-title {
+  display: block;
+  color: #84372f;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.floating-error .banner-text,
+.floating-error .toast-text {
+  display: block;
+  color: #66716b;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  opacity: 1;
+}
+.floating-error .icon-button.banner-close,
+.floating-error .icon-button.toast-close {
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #89928c;
+  cursor: pointer;
+}
+.floating-error .icon-button:hover {
+  background: #f6f2f0;
+  color: #84372f;
+}
+.floating-error button:focus-visible {
+  outline: 2px solid #bf473c;
+  outline-offset: 3px;
+}
+.floating-error .banner-action {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 7px;
+  padding: 5px 11px;
+  border: 1px solid #e9d6d0;
+  border-radius: 7px;
+  background: #fff;
+  color: #91463c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.floating-error .banner-action:hover {
+  background: #fff5f2;
+}
+.floating-error .toast-progress {
+  height: 2px;
+  opacity: 0.35;
+}
+body .app-main > .error-banner.floating-error {
+  margin: 0;
+}
+@keyframes floating-error-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 8px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+@media (max-width: 640px) {
+  .error-banner.floating-error,
+  .toast.toast-error.floating-error {
+    inset: 50% auto auto 50%;
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    padding: 14px;
+    gap: 4px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .error-banner.floating-error,
+  .toast.toast-error.floating-error {
+    animation: none;
+  }
+}

@@ -1,0 +1,125 @@
+# ==============================================================================
+# STILLGOOD MONOREPO .GITIGNORE
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. BẢO MẬT TUYỆT ĐỐI & SECRETS (KHÔNG COMMIT VÀO REPO)
+# ------------------------------------------------------------------------------
+*.env
+*.env.*
+!*.env.example
+*.local
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+!appsettings.*.example.json
+*.pfx
+*.pem
+*.key
+*.cer
+*.pubxml
+secrets.json
+.secrets/
+
+# ------------------------------------------------------------------------------
+# 2. FRONTEND: NODE / REACT / VITE / NEXT.JS (frontend/web)
+# ------------------------------------------------------------------------------
+node_modules/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Next.js & Vite build artifacts
+.next/
+out/
+dist/
+dist-static/
+build/
+!frontend/web/build/
+.vinext/
+.wrangler/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# ------------------------------------------------------------------------------
+# 3. FRONTEND: REACT NATIVE / EXPO (frontend/mobile)
+# ------------------------------------------------------------------------------
+.expo/
+.expo-shared/
+web-build/
+*.jks
+*.keystore
+
+# Android / iOS native build folders (if ejected/prebuilt)
+frontend/mobile/android/
+frontend/mobile/ios/
+frontend/mobile-seller/android/
+frontend/mobile-seller/ios/
+
+# ------------------------------------------------------------------------------
+# 4. BACKEND: .NET 8 / C# (backend/)
+# ------------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userprefs
+*.ide/
+.vs/
+_ReSharper*/
+TestResults/
+*.DotSettings.user
+
+# ------------------------------------------------------------------------------
+# 5. CƠ SỞ DỮ LIỆU & RUNTIME LOGS
+# ------------------------------------------------------------------------------
+*.sql.bak
+*.mdf
+*.ldf
+*.dump
+*.log
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.pid
+*.stderr
+*.stdout
+
+# ------------------------------------------------------------------------------
+# 6. HỆ ĐIỀU HÀNH & FILE TẠM OFFICE
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+~$*.docx
+~$*.xlsx
+
+
+# Local audit experiments can contain credentials; never publish.
+/scratch/
+
+# Public source distribution
+**/App_Data/
+**/uploads/
+**/proofs/
+**/backups/
+*.bak
+*.docx
+*.pptx
+*.xlsx
+*.db
+*.sqlite
+*.har
+*.publishsettings
+*.local.json
+*.PublishSettings
+*.dump

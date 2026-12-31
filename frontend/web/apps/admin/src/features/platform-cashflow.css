@@ -1,0 +1,64 @@
+.cashflow-page { min-width: 0; }
+.cashflow-page .review-head { margin-bottom: 22px; align-items: flex-start; }
+.cashflow-page .review-head h2 { font-size: 23px; }
+.cashflow-page .review-head p { margin: 7px 0 0; max-width: 780px; line-height: 1.6; }
+.cashflow-overview { display: grid; grid-template-columns: minmax(270px, 1.15fr) minmax(0, 2fr); gap: 18px; margin-bottom: 22px; }
+.cashflow-net { display: grid; gap: 12px; border: 1px solid #d9e6df; border-radius: 12px; background: #f2f7f4; padding: 22px; }
+.cashflow-net > span { font-size: 14px; font-weight: 600; }
+.cashflow-net > strong { font-size: 32px; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; }
+.cashflow-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 14px; border-top: 1px solid #dce7e0; }
+.cashflow-totals > div, .cashflow-metrics > div { display: grid; gap: 7px; align-content: center; }
+.cashflow-totals span, .cashflow-metrics span { color: var(--text-muted); font-size: 12px; }
+.cashflow-totals b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cashflow-metrics { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.cashflow-metrics > div { padding: 18px 22px; }
+.cashflow-metrics > div:nth-child(even) { border-left: 1px solid var(--line); }
+.cashflow-metrics > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+.cashflow-metrics b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cashflow-metrics small { font-size: 11px; color: var(--text-muted); }
+.cashflow-page .in { color: #087f45; }
+.cashflow-page .out { color: #c43d35; }
+.cashflow-page .cashflow-zero { color: #64748b; }
+.cashflow-page .cashflow-net { background: var(--card, #fff); }
+.cashflow-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.cashflow-search { display: flex; align-items: center; flex: 1 1 240px; gap: 8px; padding: 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.cashflow-search svg { flex: none; color: var(--text-muted); }
+.cashflow-search input { width: 100%; min-height: 42px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; }
+.cashflow-search:focus-within { outline: 2px solid var(--brand-dark); outline-offset: 2px; }
+.cashflow-toolbar > select { min-height: 42px; max-width: 230px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font: inherit; font-size: 13px; }
+.cashflow-toolbar > button { min-height: 42px; white-space: nowrap; }
+.cashflow-clear { border: 0; padding: 8px; border-radius: 6px; background: transparent; color: var(--text-muted); font: inherit; font-size: 13px; cursor: pointer; }
+.cashflow-clear:hover { color: var(--brand-dark); text-decoration: underline; }
+.cashflow-date-range { position: relative; font-size: 13px; }
+.cashflow-date-range summary { display: flex; align-items: center; gap: 12px; justify-content: space-between; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; list-style: none; white-space: nowrap; }
+.cashflow-date-range summary::-webkit-details-marker { display: none; }
+.cashflow-date-popup { display: grid; gap: 14px; position: absolute; z-index: 20; top: calc(100% + 7px); right: 0; width: 270px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 22px rgb(18 40 31 / 10%); }
+.cashflow-date-popup label { display: grid; gap: 6px; }
+.cashflow-date-control { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.cashflow-date-control input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cashflow-date-control:focus-within { outline: 2px solid var(--brand-dark); outline-offset: 2px; }
+.cashflow-transactions { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+.cashflow-page .cashflow-table { min-width: 1000px; width: 100%; }
+.cashflow-page .cashflow-table th { font-size: 12px; font-weight: 600; background: #f7f9f8; padding: 13px 16px; white-space: nowrap; }
+.cashflow-page .cashflow-table td { padding: 16px; vertical-align: middle; font-size: 13px; border-top: 1px solid var(--line); }
+.cashflow-table tr { cursor: pointer; }
+.cashflow-table tbody tr:hover { background: #f6f9f7; }
+.cashflow-table td:first-child { white-space: nowrap; color: var(--text-muted); }
+.cashflow-table td b { font-weight: 600; }
+.cashflow-table td small { display: block; margin-top: 5px; color: var(--text-muted); font-size: 12px; }
+.cashflow-table .badge { gap: 5px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.cashflow-row-open { display: grid; place-items: center; width: 30px; height: 34px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; }
+.cashflow-row-open:hover { color: var(--brand-dark); background: #eaf2ed; }
+.cashflow-page .ledger-pager { padding: 14px 16px; border-top: 1px solid var(--line); }
+.cashflow-empty { padding: 40px 20px; text-align: center; color: var(--text-muted); border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 14px; }
+.cashflow-drawer.ledger-dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(700px, 100vw); height: 100dvh; max-height: 100dvh; padding: 0 24px 24px; border: 0; border-left: 1px solid var(--line); border-radius: 12px 0 0 12px; }
+.cashflow-drawer .ledger-dialog-head { position: sticky; top: 0; z-index: 1; padding: 20px 0; margin: 0; background: var(--card); border-bottom: 1px solid var(--line); }
+.cashflow-drawer .ledger-detail { gap: 0; }
+.cashflow-drawer .ledger-detail section { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 20px 0; }
+.cashflow-drawer .ledger-detail h4 { text-transform: none; letter-spacing: normal; color: var(--text); font-size: 14px; }
+.cashflow-drawer .cashflow-detail-facts { margin-top: 18px; }
+.cashflow-drawer .ledger-kv { gap: 9px 16px; }
+.cashflow-drawer .ledger-kv dd { overflow-wrap: anywhere; max-width: 340px; }
+.cashflow-page :is(button, select, summary):focus-visible, .cashflow-drawer button:focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 3px; }
+@media (max-width: 1000px) { .cashflow-overview { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .cashflow-toolbar > select, .cashflow-date-range { flex: 1 1 100%; max-width: none; } .cashflow-metrics > div { padding: 16px; } .cashflow-metrics b { font-size: 17px; } .cashflow-date-popup { right: auto; left: 0; } .cashflow-page .ledger-pager { flex-wrap: wrap; } }

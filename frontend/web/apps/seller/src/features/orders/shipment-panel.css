@@ -1,0 +1,117 @@
+/* Delivery tracking on the order page (buyer and shop). Flat, deep green, status never by colour alone. */
+.ship-panel {
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 4px;
+  min-width: 0;
+}
+.ship-skeleton {
+  min-height: 140px;
+  border-radius: 12px;
+  background: var(--color-primary-tint, #ecfdf5);
+  animation: ship-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ship-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-skeleton { animation: none; }
+}
+.ship-headline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #dbe6de);
+  background: var(--color-primary-tint, #ecfdf5);
+}
+.ship-headline strong { display: block; font-size: 16px; line-height: 1.35; }
+.ship-headline p { margin: 2px 0 0; color: var(--muted, #56655d); font-size: 14px; }
+.ship-headline-icon { display: inline-flex; flex: none; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: var(--green, #065f46); border: 1px solid var(--line, #dbe6de); }
+.ship-headline.ok { background: #ecfdf5; }
+.ship-headline.warn { background: #fef3c7; border-color: #f3d98b; }
+.ship-headline.warn .ship-headline-icon { color: #92400e; }
+.ship-headline.bad { background: #fee2e2; border-color: #f4b4b4; }
+.ship-headline.bad .ship-headline-icon { color: #b91c1c; }
+
+.ship-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.ship-steps li { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 12px; color: var(--muted, #56655d); line-height: 1.25; }
+.ship-step-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line, #b7c9bc); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #fff; }
+.ship-steps li.done .ship-step-dot { background: var(--green, #065f46); border-color: var(--green, #065f46); color: #fff; }
+.ship-steps li.active .ship-step-dot { border-color: var(--green, #065f46); color: var(--green, #065f46); box-shadow: 0 0 0 3px var(--color-primary-soft, #d1fae5); }
+.ship-steps li.active { color: var(--ink, #12281f); font-weight: 700; }
+.ship-steps li.done { color: var(--ink, #12281f); }
+
+.ship-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; grid-auto-rows: minmax(36px, auto); gap: 4px 16px; margin: 0; font-size: 14px; line-height: 1.5; }
+.ship-facts dt { margin: 0; color: var(--muted, #56655d); }
+.ship-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+/* After a failed delivery the new appointment leads; the original estimate stays visible but quieter (the labels carry the meaning too, not colour alone). */
+.ship-facts .ship-reschedule-label { color: var(--text, #17211b); font-weight: 700; }
+.ship-facts .ship-reschedule { font-weight: 700; font-size: 15px; color: var(--text, #17211b); }
+.ship-facts .ship-eta-old { color: var(--muted, #56655d); }
+.ship-call { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--green, #065f46); color: var(--green, #065f46); text-decoration: none; font-weight: 600; }
+.ship-attempts { display: inline-flex; gap: 6px; }
+.ship-attempt { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line, #b7c9bc); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.ship-attempt.ok { background: var(--green, #065f46); border-color: var(--green, #065f46); color: #fff; }
+.ship-attempt.bad { border-color: #b91c1c; color: #b91c1c; }
+.ship-attempt.live { border-color: #1e40af; color: #1e40af; }
+.ship-facts dd { column-gap: 10px; font-size: 14px; font-weight: 500; }
+.ship-facts .ship-call {
+  min-height: 30px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #edf7f1;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ship-facts .ship-call:hover { background: #dcefe3; text-decoration: underline; }
+.ship-facts .ship-attempts { align-items: center; gap: 5px; }
+.ship-facts .ship-attempt { width: 22px; height: 22px; box-sizing: border-box; border-width: 1px; font-size: 11px; }
+.ship-facts dd > .small { font-size: 12px; font-weight: 400; color: var(--muted, #56655d); }
+
+.ship-proofs h4, .ship-history h4 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.ship-proof-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ship-proof-thumb { width: 96px; height: 96px; padding: 0; border-radius: 10px; border: 1px solid var(--line, #dbe6de); overflow: hidden; background: #fff; cursor: zoom-in; }
+.ship-proof-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ship-proof-thumb:focus-visible { outline: 3px solid var(--color-focus, #0f9d6e); outline-offset: 2px; }
+.ship-proof-loading { width: 96px; height: 96px; border-radius: 10px; background: var(--color-primary-tint, #ecfdf5); animation: ship-pulse 1.4s ease-in-out infinite; }
+.ship-viewer { position: fixed; inset: 0; z-index: 80; background: rgb(18 40 31 / 82%); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.ship-viewer img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 10px; background: #fff; }
+.ship-viewer-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink, #12281f); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.ship-viewer-close:focus-visible { outline: 3px solid var(--color-focus, #0f9d6e); outline-offset: 2px; }
+
+.ship-return-box { padding: 12px 14px; border-radius: 12px; border: 1px solid #f3d98b; background: #fffbeb; display: grid; gap: 10px; }
+.ship-return-box p { margin: 0; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; }
+.ship-confirm { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ship-confirm span { flex: 1 1 100%; font-weight: 600; font-size: 14px; }
+.ship-return-box .primary, .ship-return-box .secondary { min-height: 44px; }
+
+.ship-history ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ship-history li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; padding: 8px 0 8px 14px; border-left: 2px solid var(--line, #dbe6de); position: relative; font-size: 13px; color: var(--muted, #56655d); }
+.ship-history li::before { content: ""; position: absolute; left: -6px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--line, #b7c9bc); }
+.ship-history li.latest { color: var(--ink, #12281f); font-weight: 600; }
+.ship-history li.latest::before { background: var(--green, #065f46); }
+.ship-history time { font-size: 12px; font-weight: 400; color: var(--muted, #56655d); }
+
+@media (max-width: 560px) {
+  .ship-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ship-steps li { font-size: 11px; }
+  .ship-facts { grid-template-columns: 1fr; gap: 0; }
+  .ship-facts dt { margin-top: 8px; font-size: 12px; }
+  .ship-history li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.ship-phone-masked { display: inline-flex; align-items: center; gap: 4px; color: var(--muted, #56655d); font-weight: 600; }
+
+.ship-history .text-button { min-height: 40px; padding: 0 8px; }
+
+/* Read-only parcel information: compact grid, 1 column on phones */
+.ship-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px 20px; margin: 0; padding: 12px 14px; border: 1px solid var(--line, #dbe6de); border-radius: 12px; background: #fff; }
+.ship-info-item { min-width: 0; }
+.ship-info-item dt { color: var(--muted, #56655d); font-size: 12px; }
+.ship-info-item dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .ship-info { grid-template-columns: 1fr; gap: 8px; } }

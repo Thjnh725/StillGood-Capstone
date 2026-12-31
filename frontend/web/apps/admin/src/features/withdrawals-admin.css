@@ -1,0 +1,9 @@
+.withdrawal-tabs { display: flex; gap: 12px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.withdrawal-tabs > button { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 12px 16px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+.withdrawal-tabs > button > span { min-width: 24px; padding: 2px 7px; border-radius: 999px; background: #f1f5f9; font-size: 12px; text-align: center; }
+.withdrawal-tabs > button[aria-selected="true"] { border-bottom-color: var(--brand, #087f45); color: var(--brand, #087f45); }
+.withdrawal-tabs > button[aria-selected="true"] > span { background: #e4f6ec; }
+.withdrawal-tabs > button:focus-visible { outline: 2px solid var(--brand, #087f45); outline-offset: -2px; }
+.withdrawals-admin .carrier-row-info .small { overflow-wrap: anywhere; }
+.withdrawals-admin .violation-actions { flex-wrap: wrap; }
+.withdrawals-admin .violation-actions button { white-space: nowrap; }

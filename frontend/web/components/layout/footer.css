@@ -1,0 +1,43 @@
+footer {
+  border-top: 1px solid var(--line);
+  background: #f5f6ef;
+}
+.footer-inner {
+  max-width: 1304px;
+  margin: auto;
+  padding: 30px 32px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.footer-inner .brand {
+  font-size: 25px;
+}
+.footer-inner p {
+  font-size: 12px;
+  color: #85907b;
+  margin-top: 5px;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  font-size: 12px;
+  color: #74806b;
+}
+.footer-note {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #929b8b;
+  text-align: right;
+}
+.page-heading {
+  padding: 19px 0 32px;
+}
+.page-heading h1 {
+  margin-bottom: 12px;
+}
+.page-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}

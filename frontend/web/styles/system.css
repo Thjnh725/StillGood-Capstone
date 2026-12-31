@@ -1,0 +1,437 @@
+/*
+ * StillGood UI system layer — loaded LAST so it is the single source of truth for
+ * focus, feedback, loading, motion and a11y. Tokens fall back to existing vars so
+ * it works in buyer, seller and admin apps.
+ */
+:root {
+  /* 4px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 48px;
+
+  /* Type scale (caption → display) */
+  --text-caption: 13px;
+  --text-body: 15px;
+  --text-lead: 17px;
+
+  /* Semantic feedback colors (all text pairs ≥ 4.5:1) */
+  --sg-info-bg: #eef6f1;
+  --sg-info-border: #b9d8c8;
+  --sg-info-text: #12392a;
+  --sg-warn-bg: #fff6e5;
+  --sg-warn-border: #f0cf8f;
+  --sg-warn-text: #5c3b00;
+  --sg-danger-bg: #fdf1ef;
+  --sg-danger-border: #f0c4bb;
+  --sg-danger-text: #7a1f12;
+  --sg-focus: var(--brand, var(--color-primary, #0a7d4f));
+  --sg-skeleton-a: #e8eeea;
+  --sg-skeleton-b: #f5f8f6;
+}
+
+/* ---------- Focus: one consistent, visible ring ---------- */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--sg-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 8px);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--sg-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sg-focus) 22%, transparent);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--sg-focus);
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Touch targets ---------- */
+.icon-button {
+  min-width: 40px;
+  min-height: 40px;
+}
+@media (pointer: coarse) {
+  .icon-button,
+  button.secondary,
+  button.primary {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Notification banner (replaces raw red error strip) ---------- */
+.error-banner,
+.notice-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 80;
+  width: calc(100vw - 32px);
+  max-width: 560px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--sg-danger-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--sg-danger-bg);
+  color: var(--sg-danger-text);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  box-shadow: var(--shadow-lg, 0 16px 40px rgb(18 40 31 / 14%));
+  animation: sg-slide-in 220ms var(--ease, ease-out);
+}
+.error-banner > svg {
+  margin-top: 2px;
+}
+.error-banner > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.error-banner .banner-title {
+  display: block;
+  font-weight: 700;
+}
+.error-banner .banner-text {
+  display: block;
+  font-size: var(--text-caption);
+  opacity: 0.9;
+}
+.error-banner .banner-action {
+  align-self: center;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill, 999px);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: inherit;
+}
+.error-banner .banner-action:hover {
+  background: rgb(0 0 0 / 6%);
+}
+
+/* ---------- Skeleton loading ---------- */
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm, 8px);
+  background: linear-gradient(
+    90deg,
+    var(--sg-skeleton-a) 0%,
+    var(--sg-skeleton-b) 45%,
+    var(--sg-skeleton-a) 90%
+  );
+  background-size: 200% 100%;
+  animation: sg-shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  margin-top: var(--space-2);
+}
+.skeleton-line.short {
+  width: 50%;
+}
+.skeleton-line.medium {
+  width: 75%;
+}
+.skeleton-title {
+  height: 24px;
+  width: 70%;
+  border-radius: 6px;
+  margin-bottom: var(--space-3);
+}
+.skeleton-pill {
+  display: inline-block;
+  height: 24px;
+  width: 90px;
+  border-radius: 9999px;
+}
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.skeleton-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm, 8px);
+  flex-shrink: 0;
+}
+.skeleton-btn {
+  height: 42px;
+  width: 140px;
+  border-radius: var(--radius, 10px);
+}
+.skeleton-card {
+  overflow: hidden;
+  border: 1px solid var(--hair, var(--color-border, #e3e8e5));
+  border-radius: var(--radius, 12px);
+  background: var(--card, #fff);
+  padding-bottom: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease;
+}
+.skeleton-card .skeleton-media {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+.skeleton-card .skeleton-line {
+  margin-inline: var(--space-3);
+}
+.skeleton-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+.skeleton-product-photo .skeleton-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.skeleton-product-expiry {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  width: 75%;
+  height: 22px;
+}
+.skeleton-product-category { width: 46%; height: 20px; }
+.skeleton-product-temperature { width: 42px; height: 20px; border-radius: 20px; }
+.skeleton-product-title { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.skeleton-product-title .skeleton { width: 100%; height: 14px; }
+.skeleton-product-title .skeleton:last-child { width: 78%; }
+.skeleton-product-rating { width: 42px; height: 13px; }
+.skeleton-product-sales { width: 66px; height: 13px; }
+.skeleton-product-price { width: 43%; display: grid; gap: 5px; }
+.skeleton-product-price .skeleton { width: 100%; height: 21px; }
+.skeleton-product-price .skeleton:last-child { width: 70%; height: 12px; }
+.skeleton-product-button { width: 44%; max-width: 110px; height: 32px; border-radius: 999px; }
+.skeleton-product-store { width: 80%; height: 14px; }
+.skeleton-list {
+  display: grid;
+  gap: var(--space-3);
+}
+.skeleton-row {
+  height: 72px;
+  border-radius: var(--radius, 10px);
+}
+
+/* ---------- Modern Spinner ---------- */
+.loading-spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2.5px solid rgba(16, 185, 129, 0.25);
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: sg-spin 0.75s linear infinite;
+  vertical-align: middle;
+}
+.loading-spinner.sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+.loading-spinner.lg {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-width: 3.5px;
+}
+.loading-state-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Empty state: soft, no dashed box ---------- */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-5);
+  border: 0;
+  background: transparent;
+  text-align: center;
+  color: var(--text-2, var(--color-text-muted, #55625b));
+}
+.empty svg {
+  color: var(--sg-focus);
+  opacity: 0.85;
+}
+.empty h2 {
+  color: var(--text, var(--color-text));
+  font-size: 20px;
+}
+
+/* ---------- Spinner (buttons only) ---------- */
+.spin {
+  animation: sg-spin 0.9s linear infinite;
+}
+
+/* ---------- Motion ---------- */
+@keyframes sg-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes sg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sg-slide-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Responsive safety ---------- */
+html,
+body {
+  overflow-x: clip;
+}
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+table {
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  .main {
+    padding-inline: var(--space-4);
+    padding-top: var(--space-5);
+  }
+  .error-banner {
+    margin-bottom: var(--space-4);
+  }
+  .table-wrap,
+  .orders-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------- Inline warnings (admin + forms) ---------- */
+p.warning,
+.warning[role="alert"] {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--sg-danger-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--sg-danger-bg);
+  color: var(--sg-danger-text);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* ---------- Mobile header: keep brand + actions on one row, shorter sticky bar ---------- */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 8px 12px 6px;
+    gap: 8px;
+  }
+  .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 21px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .header-actions {
+    flex-shrink: 0;
+    gap: 2px;
+  }
+  .header-actions .login-button {
+    padding-inline: 12px;
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Product detail photo: show whole image (posters/infographics were cropped) ---------- */
+.detail-photo img {
+  object-fit: contain;
+  background: var(--sg-skeleton-b);
+}
+@media (max-width: 720px) {
+  .detail-photo {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 70vw;
+  }
+}
+
+/* ---------- Product card: expiry chip must not cover the photo on small screens ---------- */
+@media (max-width: 720px) {
+  .product-photo .expiry {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-width: calc(100% - 16px);
+    padding: 3px 8px;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .product-photo .expiry svg,
+  .product-photo .expiry .expiry-prefix {
+    display: none;
+  }
+}
